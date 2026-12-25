@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b27">
+<meta name="description" content="A gloriously silly, phone-friendly Christmas party game for the whole family.">
+<title>The Christmas Cabinet of Curiosities</title>
+<style>
+:root{--pine:#102b27;--pine2:#1d4038;--cream:#fff8e9;--gold:#e9bd68;--red:#a9433f;--ink:#172b27;--muted:#64736b;--card:#fffdf7;--line:#e8dfcc}
+*{box-sizing:border-box}
+html{background:var(--pine);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif;background:radial-gradient(ellipse at 50% -10%,#376252 0,#183b33 42%,#102b27 78%);padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+.shell{width:min(100%,620px);margin:0 auto;padding:20px 0 36px}
+.topline{display:flex;justify-content:space-between;align-items:center;color:#e9dfc9;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase}
+.topline span:last-child{color:var(--gold)}
+.hero{text-align:center;color:var(--cream);padding:28px 8px 24px}
+.snow{font-size:2rem;letter-spacing:.3em;color:#e9bd68}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(2.35rem,10vw,4.25rem);line-height:.98;margin:14px 0 12px;letter-spacing:-.045em}
+.hero p{max-width:440px;margin:0 auto;color:#e2e8dc;line-height:1.5;font-size:1.02rem}
+.panel{background:var(--cream);border-radius:24px;padding:clamp(20px,5vw,30px);box-shadow:0 16px 40px #061b1680;border:1px solid #fff4dc}
+.eyebrow{font-size:.74rem;text-transform:uppercase;letter-spacing:.12em;color:#8a5c2c;font-weight:800}
+h2{font-family:Georgia,serif;font-weight:500;font-size:1.8rem;line-height:1.12;margin:8px 0 12px;color:var(--pine)}
+p{line-height:1.55}
+.small{font-size:.9rem;color:var(--muted)}
+.field{display:block;margin:18px 0 8px;font-weight:750}
+input{width:100%;padding:15px 14px;border-radius:13px;border:1.5px solid #cfc5b0;background:white;color:var(--ink);font-size:1.05rem;outline-offset:3px}
+.primary,.secondary{border:0;border-radius:14px;padding:15px 18px;font-weight:800;width:100%;min-height:54px}
+.primary{background:var(--red);color:white;box-shadow:0 4px 0 #78302d}
+.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #78302d}
+.secondary{background:#e9e1d0;color:var(--pine);margin-top:10px}
+.note{border-left:3px solid var(--gold);padding:9px 12px;background:#f4eddd;border-radius:0 10px 10px 0;color:#4c5b52;font-size:.87rem;line-height:1.45;margin:16px 0}
+.hidden{display:none!important}
+.progressrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.progress{height:8px;background:#e6ddca;border-radius:99px;overflow:hidden;flex:1}
+.progress>i{display:block;height:100%;background:var(--red);width:0;transition:width .25s}
+.roundtag{font-size:.78rem;color:#6b746b;font-weight:800;white-space:nowrap}
+.prompt{font-family:Georgia,serif;font-size:clamp(1.65rem,6vw,2.35rem);line-height:1.13;color:var(--pine);margin:10px 0 18px}
+.instruction{color:#5c6a61;margin:0 0 18px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:1.5px solid #d9d0bd;border-radius:15px;background:#fffdf8;padding:14px;color:var(--ink);min-height:64px;line-height:1.35}
+.choice .symbol{font-size:1.45rem;flex:0 0 32px;text-align:center}
+.choice[aria-pressed="true"]{border-color:var(--red);background:#fff0e9;box-shadow:inset 0 0 0 1px var(--red)}
+.choice:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #277e70;outline-offset:3px}
+.revealbox{text-align:center;background:#eae4d5;border-radius:16px;padding:18px;margin-top:18px}
+.revealbox strong{font-family:Georgia,serif;font-size:1.25rem;color:var(--pine)}
+.count{font-size:2rem;font-weight:900;color:var(--red);margin:5px}
+.footer{color:#d8e0d5;text-align:center;font-size:.78rem;padding:18px 10px 0;line-height:1.5}
+.badgecard{border:1px solid #dfd2b8;background:#fffdf7;border-radius:20px;padding:20px;text-align:center;margin:12px 0}
+.badgeicon{font-size:3.2rem}
+.badgename{font-family:Georgia,serif;font-size:2rem;color:var(--pine);margin:4px 0}
+.badgedesc{color:#59685e;line-height:1.5}
+.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.resultbit{background:#f0e9da;border-radius:13px;padding:12px;font-size:.85rem;color:#536157}
+.resultbit b{display:block;color:var(--pine);font-size:.95rem;margin-bottom:4px}
+.endline{text-align:center;color:#e9e0cf;font-size:.86rem;padding:14px}
+@media(min-width:520px){.shell{padding-top:28px}.hero{padding-top:36px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="topline"><span>✦ A family gathering game</span><span>Est. whenever</span></div>
+  <header class="hero">
+    <div class="snow">✧ ❄ ✧</div>
+    <h1>The Christmas<br>Cabinet of<br>Curiosities</h1>
+    <p>A festive social experiment of questionable judgement, excellent instincts and absolutely no useful skills.</p>
+  </header>
+
+  <section id="welcome" class="panel">
+    <div class="eyebrow">Welcome, curious person</div>
+    <h2>First, gather your fellow oddities.</h2>
+    <p>This game works best with <b>10–20 people in one room</b>. Everyone plays on their own phone, but the room is the real game: choose privately, then reveal together and enjoy the debate.</p>
+    <label class="field" for="player">Your name or nickname</label>
+    <input id="player" maxlength="22" autocomplete="off" placeholder="e.g. The Biscuit Commissioner">
+    <label class="field" for="room">Today's Cabinet code</label>
+    <input id="room" value="CHRISTMAS" maxlength="12" autocapitalize="characters" autocomplete="off" placeholder="Make up a short code">
+    <p class="small">The shared code is pre-filled with CHRISTMAS so you can start straight away. Everyone should use the same code to get the same questions in the same order; you can change it to a family word if you like.</p>
+    <div class="note"><b>Phone-friendly, privacy-friendly:</b> no account, no internet connection after the page loads, no tracking and no saved answers. Your choices stay on this phone and disappear when you close or restart the game.</div>
+    <button id="start" class="primary">Open the Cabinet ✨</button>
+  </section>
+
+  <section id="game" class="panel hidden" aria-live="polite">
+    <div class="progressrow"><div class="progress"><i id="bar"></i></div><div class="roundtag" id="roundtag">ROUND 1 OF 6</div></div>
+    <div class="eyebrow" id="category">A matter of great importance</div>
+    <h2 class="prompt" id="question"></h2>
+    <p class="instruction" id="instruction"></p>
+    <div class="choices" id="choices"></div>
+    <div id="reveal" class="revealbox hidden">
+      <strong id="revealtitle">Decision made.</strong>
+      <p id="revealtext" class="small"></p>
+      <div class="count hidden" id="count"></div>
+    </div>
+    <button id="next" class="primary" disabled style="margin-top:18px">Lock in my highly questionable decision</button>
+    <button id="restartRound" class="secondary">Start this round again</button>
+  </section>
+
+  <section id="finish" class="panel hidden">
+    <div class="eyebrow">The Cabinet has reached a conclusion</div>
+    <h2 id="finishTitle">A portrait of your magnificence.</h2>
+    <p id="finishIntro">Your choices have revealed a very particular sort of person.</p>
+    <div class="badgecard">
+      <div class="badgeicon" id="badgeicon">🦊</div>
+      <div class="eyebrow">Your entirely unofficial title</div>
+      <div class="badgename" id="badgename">The Velvet Fox</div>
+      <p class="badgedesc" id="badgedesc"></p>
+    </div>
+    <div class="resultgrid" id="resultgrid"></div>
+    <p><b>Now the important bit:</b> tell the room your title. Anyone who disagrees must present their case with supporting evidence, preferably involving a snack.</p>
+    <div class="note">There is no leaderboard, no winner and no loser. The Cabinet has issued a character assessment, not a performance review.</div>
+    <button id="again" class="primary">Open a different Cabinet ✨</button>
+  </section>
+  <noscript><section class="panel" style="margin-top:16px"><b>This preview cannot run the game.</b><p>Please open the HTML file in a web browser that allows JavaScript, or use the published web version when available.</p></section></noscript>
+  <div class="footer">Made for all generations. No cultural knowledge required. No one is allowed to take the snowman too seriously.</div>
+</main>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const canonicalPools = [
+ [
+  {cat:"The emergency committee",q:"A blizzard has trapped the family in a remote lodge. You may save ONE item from the lounge. What is it?",hint:"Choose quickly. The committee is already arguing.",opts:[["🧀","A suspiciously large wheel of cheese"],["🧦","The communal drawer of spare socks"],["🪩","A disco ball and the confidence to use it"]]},
+  {cat:"The emergency committee",q:"The sleigh has broken down in a snowdrift. You can bring one thing to help. What do you grab?",hint:"The reindeer are watching and judging.",opts:[["🪠","A plunger. You refuse to explain"],["🍊","A crate of oranges and blind optimism"],["🛋️","One extremely portable armchair"]]},
+  {cat:"The emergency committee",q:"The North Pole has lost its electricity. Which household item becomes the new power source?",hint:"The elves have asked you not to make it worse.",opts:[["🔋","A remote control with nearly-dead batteries"],["🚲","An exercise bike powered by family guilt"],["🕯️","A scented candle called ‘Emergency’"]]}
+ ],
+ [
+  {cat:"The family appointment panel",q:"The expedition needs a leader. Who in the room should be put in charge of finding the way home?",hint:"Point at your nominee. Then choose the reason that best supports your appointment.",opts:[["🧭","They look as if they know where north is"],["📋","They would make a spreadsheet before panicking"],["🦆","A duck would follow them, and that feels promising"]]},
+  {cat:"The family appointment panel",q:"A committee must negotiate with a very grumpy snowman. Who in the room should lead the talks?",hint:"Nominate someone with your eyes. Then choose their strongest qualification.",opts:[["🍵","They can make a cup of tea under pressure"],["🧘","They have the face of someone who has never panicked"],["🎤","They could talk a hat off a snowman"]]},
+  {cat:"The family appointment panel",q:"Who in the room should be trusted with the very important job of looking after the magic key?",hint:"Point to your candidate, then choose why they got the job.",opts:[["🔐","They are discreet. Probably."],["🧁","They can be bribed with cake, which makes them predictable"],["🦉","They have the expression of an ancient owl"]]}
+ ],
+ [
+  {cat:"The official explanation bureau",q:"You have been discovered talking to a garden gnome at 2 a.m. What is your explanation?",hint:"Select the defence you would confidently deliver to the authorities.",opts:[["🕵️","We were discussing an ongoing investigation"],["🎭","It was a very small theatre rehearsal"],["🥐","He knows where the good pastries are"]]},
+  {cat:"The official explanation bureau",q:"You are found wearing a lampshade at breakfast. What is your official statement?",hint:"The press are waiting. Your dignity is not.",opts:[["👑","It is a traditional ceremonial hat"],["💡","I am helping the room think more brightly"],["🧺","The laundry basket made the first move"]]},
+  {cat:"The official explanation bureau",q:"A neighbour reports that you have been teaching a squirrel to use a doorbell. Your response?",hint:"Maintain eye contact with the imaginary interviewer.",opts:[["📚","It is an educational exchange programme"],["🔔","He has an appointment and I respect punctuality"],["🥜","I cannot discuss an ongoing nut-related matter"]]}
+ ],
+ [
+  {cat:"The highly scientific prediction",q:"One ordinary household object is secretly plotting to take over Christmas. Which is most suspicious?",hint:"Choose your suspect. Then defend your theory to the room.",opts:[["🧦","The single sock that never has a matching partner"],["🧊","The ice cube tray: silent, organised, relentless"],["🕰️","The clock that speeds up when guests arrive"]]},
+  {cat:"The highly scientific prediction",q:"Which object in the house is most likely to have a secret second job?",hint:"You may never look at it in quite the same way again.",opts:[["🥄","The teaspoon: undercover orchestra conductor"],["🧹","The broom: part-time racing champion"],["🪴","The houseplant: family gossip correspondent"]]},
+  {cat:"The highly scientific prediction",q:"Which item would be the first to demand better working conditions?",hint:"Consider its workload. Consider its union representative.",opts:[["🧽","The kitchen sponge"],["🧻","The toilet roll"],["🛏️","The guest bed"]]}
+ ],
+ [
+  {cat:"The festive invention laboratory",q:"You have been asked to invent a new Christmas tradition. Which would you introduce?",hint:"It must be possible to explain to a bewildered visitor in under ten seconds.",opts:[["🥔","A gift exchange where everyone wraps the same potato"],["🛋️","A formal nap, with certificates"],["🦌","A yearly reindeer talent show judged by the grandparents"]]},
+  {cat:"The festive invention laboratory",q:"The family has one hour to create a new winter sport. What is the event?",hint:"Safety standards are being reviewed by a committee of penguins.",opts:[["🧤","Competitive mitten removal"],["🍊","Extreme satsuma balancing"],["🧣","Synchronised scarf twirling"]]},
+  {cat:"The festive invention laboratory",q:"You can add one completely unnecessary feature to every home. What do you choose?",hint:"Practicality has been asked to wait outside.",opts:[["🔔","A doorbell that plays your personal entrance music"],["🕳️","A tiny trapdoor for unwanted vegetables"],["🎩","A hat stand that gives unsolicited compliments"]]}
+ ],
+ [
+  {cat:"The secret prediction desk",q:"Make a private prediction: ten years from now, what will this family have become famous for?",hint:"Choose your prediction. Reveal together; you can claim it, or let the room guess who made it.",opts:[["🏆","An internationally acclaimed competitive pudding team"],["📺","A documentary series nobody can quite explain"],["🚀","The first family to accidentally launch a shed into orbit"]]},
+  {cat:"The secret prediction desk",q:"A historian is writing about this family in the year 2050. What will the most quoted sentence be?",hint:"Choose privately. When everyone reveals, see whose prediction gets the biggest reaction.",opts:[["🧀","‘They had strong views about cheese.’"],["🧳","‘They were only meant to be staying for the weekend.’"],["🦜","‘Nobody knows why the parrot was in charge.’"]]},
+  {cat:"The secret prediction desk",q:"Which unlikely family achievement is most likely to happen before the next big reunion?",hint:"This is a prediction, not a promise. Keep a straight face when you reveal it.",opts:[["🎶","A family member releases a surprise hit single"],["🏰","Someone accidentally acquires a castle"],["🐐","A goat becomes an honorary family member"]]}
+ ]
+];
+const titles = [
+ {name:"The Velvet Fox",icon:"🦊",desc:"Clever, adaptable and just mysterious enough to make people check whether you have pockets full of biscuits. You bring a glint of mischief and a surprisingly practical plan."},
+ {name:"The Grand Biscuit Oracle",icon:"🍪",desc:"You have the calm authority of someone who has seen things. Mostly the inside of a biscuit tin, but still. People seek your wisdom, especially at snack time."},
+ {name:"The Festive Ringleader",icon:"🎪",desc:"You can turn a minor incident into a full-scale occasion. You bring momentum, theatrical confidence and the strong suspicion that there should be a theme."},
+ {name:"The Moonlit Magpie",icon:"🐦‍⬛",desc:"Curious, observant and attracted to anything shiny, odd or faintly unnecessary. You notice the detail everyone else missed, then make it everyone's business."},
+ {name:"The Benevolent Menace",icon:"🎄",desc:"A generous spirit with a mischievous operating system. You mean well, cause a little chaos and somehow leave everyone feeling better."},
+ {name:"The Keeper of the Emergency Snacks",icon:"🧀",desc:"Dependable in a crisis, particularly one involving hunger. You understand that civilisation is fragile and should never be more than three metres from a snack."},
+ {name:"The Professor of Festive Nonsense",icon:"🎓",desc:"You apply serious thought to questions that absolutely do not deserve it. Your theories are elaborate, your confidence is undimmed and your conclusions are rarely useful."},
+ {name:"The Slightly Bewildered Legend",icon:"🦌",desc:"You approach the unexpected with admirable spirit and only a little concern. Nobody quite knows what you will do next, including you. This is a gift."}
+];
+let rounds=[];
+let state={round:0,selected:-1,answers:[],rng:1,player:""};
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rand(){state.rng=(Math.imul(state.rng,1664525)+1013904223)>>>0;return state.rng/4294967296}
+function show(id){["welcome","game","finish"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function renderRound(){
+ const r=rounds[state.round];state.selected=-1;
+ $("bar").style.width=((state.round)/rounds.length*100)+"%";
+ $("roundtag").textContent=`ROUND ${state.round+1} OF ${rounds.length}`;
+ $("category").textContent=r.cat;$("question").textContent=r.q;$("instruction").textContent=r.hint;
+ $("choices").innerHTML="";
+ r.opts.forEach((o,i)=>{const b=document.createElement("button");b.className="choice";b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<span class="symbol">${o[0]}</span><span>${o[1]}</span>`;b.addEventListener("click",()=>select(i));$("choices").appendChild(b)});
+ $("reveal").classList.add("hidden");$("next").disabled=true;
+ $("next").textContent=state.round===rounds.length-1?"Reveal my Cabinet identity":"Lock in my highly questionable decision";
+}
+function select(i){
+ state.selected=i;[...$("choices").children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+ $("next").disabled=false;
+ $("reveal").classList.remove("hidden");$("revealtitle").textContent="Your choice is locked in.";
+ $("revealtext").textContent="Keep it to yourself for a moment. When everyone is ready, count down from three and reveal your screens together.";
+}
+function next(){
+ if(state.selected<0)return;state.answers.push(state.selected);state.round++;
+ if(state.round<rounds.length){renderRound();window.scrollTo({top:0,behavior:"smooth"})}else finish();
+}
+function finish(){
+ const counts=[0,0,0];state.answers.forEach((a,i)=>counts[(a+i)%3]++);
+ const total=state.answers.reduce((a,b)=>a+b,0);
+ const titleIndex=(total+state.answers[1]*2+state.answers[4]+hash(state.player)%titles.length)%titles.length;
+ const t=titles[titleIndex];
+ $("badgeicon").textContent=t.icon;$("badgename").textContent=t.name;$("badgedesc").textContent=t.desc;
+ $("finishTitle").textContent=`A portrait of ${state.player || "you"}.`;
+ $("finishIntro").textContent="After six difficult decisions and absolutely no professional oversight, the Cabinet has reached its conclusion.";
+ const labels=["Imagination","Practicality","Mischief"];
+ const descriptions=["You backed the unusual option.","You kept at least one foot on the ground.","You showed a healthy disregard for sensible procedure."];
+ $("resultgrid").innerHTML="";
+ counts.forEach((n,i)=>{const d=document.createElement("div");d.className="resultbit";d.innerHTML=`<b>${labels[i]}</b>${descriptions[i]}`;$("resultgrid").appendChild(d)});
+ $("bar").style.width="100%";show("finish");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("start").addEventListener("click",()=>{
+ const player=$("player").value.trim().slice(0,22);const room=$("room").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);
+ if(!room){$("room").focus();$("room").setCustomValidity("Please enter a shared Cabinet code (for example CHRISTMAS).");$("room").reportValidity();return}
+ $("room").setCustomValidity("");state={round:0,selected:-1,answers:[],rng:hash(room)||1,player};
+ // Every player using the same code gets the same shuffled round order.
+ rounds=canonicalPools.map(pool=>pool[Math.floor(rand()*pool.length)]);
+ for(let i=rounds.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[rounds[i],rounds[j]]=[rounds[j],rounds[i]]}
+ show("game");renderRound();window.scrollTo({top:0,behavior:"smooth"});
+});
+$("next").addEventListener("click",next);
+$("restartRound").addEventListener("click",renderRound);
+$("again").addEventListener("click",()=>{ // Restore canonical round order, then return to setup.
+ rounds=[];
+ $("player").value="";$("room").value="";show("welcome");window.scrollTo({top:0,behavior:"smooth"});
+});
+})();
+</script>
+</body>
+</html>
